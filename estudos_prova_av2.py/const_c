@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+
+const float INSS = 0.11;     /* obrigatorio inicializar aqui */
+const int PRAZO_DIAS = 8;
+
+float bruto = 3000.0;
+printf("Desconto: %.2f\n", bruto * INSS);   /* 330.00 */
+printf("Vence em %d dias\n", PRAZO_DIAS);
+
+/* INSS = 0.12;   <- erro de compilacao, e isso e o objetivo */
+
+return 0;
+}
