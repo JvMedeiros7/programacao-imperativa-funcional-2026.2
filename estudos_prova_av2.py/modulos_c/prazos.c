@@ -15,5 +15,4 @@ int eh_feriado(int dia, int mes) {
     if (dia == 1  && mes == 1)  return 1;   /* Confraternizacao */
     if (dia == 25 && mes == 12) return 1;   /* Natal */
     return 0;
-
  }
