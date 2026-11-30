@@ -44,6 +44,5 @@ int main(){
 
     } while(op == 's' || op == 'S');
 
-
     return 0;
 }

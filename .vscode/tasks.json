@@ -1,0 +1,66 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "shell": {
+            "executable": "powershell.exe",
+            "args": ["-NoProfile", "-NonInteractive", "-Command"]
+        }
+    },
+    "tasks": [
+        {
+            "label": "C: compilar pasta (todos os .c)",
+            "type": "shell",
+            "command": "New-Item -ItemType Directory -Force '${fileDirname}/output' | Out-Null; gcc -Wall -Wextra -g3 '${fileDirname}/*.c' -o '${fileDirname}/output/${fileBasenameNoExtension}.exe'",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "detail": "Compila todos os .c da pasta do arquivo aberto e linka num unico .exe"
+        },
+        {
+            "label": "C: compilar e executar pasta",
+            "type": "shell",
+            "command": "& '${fileDirname}/output/${fileBasenameNoExtension}.exe'",
+            "dependsOn": "C: compilar pasta (todos os .c)",
+            "group": "test",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "detail": "Compila a pasta inteira e roda o executavel"
+        },
+        {
+            "label": "C: compilar arquivo atual",
+            "type": "shell",
+            "command": "New-Item -ItemType Directory -Force '${fileDirname}/output' | Out-Null; gcc -Wall -Wextra -g3 '${file}' -o '${fileDirname}/output/${fileBasenameNoExtension}.exe'",
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "detail": "Compila so o arquivo aberto (para os estudos de arquivo unico)"
+        },
+        {
+            "label": "C: compilar e executar arquivo atual",
+            "type": "shell",
+            "command": "& '${fileDirname}/output/${fileBasenameNoExtension}.exe'",
+            "dependsOn": "C: compilar arquivo atual",
+            "group": "test",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "detail": "Compila so o arquivo aberto e roda o executavel"
+        }
+    ]
+}
